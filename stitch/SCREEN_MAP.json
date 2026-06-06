@@ -1,0 +1,20 @@
+[
+  {
+    "screenId": "3acf9b2f7bd144efa391c23643411e6e",
+    "name": "Gameplay - RelayRune Lite",
+    "type": "game",
+    "description": "Gameplay - RelayRune Lite screen",
+    "surfaceIds": [
+      "SURF_GAMEPLAY"
+    ]
+  },
+  {
+    "screenId": "d65f11c465924524ad057b2d663344f4",
+    "name": "Game Settings - RelayRune Lite",
+    "type": "settings",
+    "description": "Game Settings - RelayRune Lite screen",
+    "surfaceIds": [
+      "SURF_GAME_SETTINGS"
+    ]
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "screenId": "3acf9b2f7bd144efa391c23643411e6e",
+    "title": "Gameplay - RelayRune Lite",
+    "htmlFile": "3acf9b2f7bd144efa391c23643411e6e.html",
+    "deviceType": "DESKTOP",
+    "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzhhNTc3NTE3ZjkwYzRjZTZiNjljNDI2ZWZiNTdhZWRjEgsSBxCN19Wi9xcYAZIBJAoKcHJvamVjdF9pZBIWQhQxMTE5MDEzMjgxMjQwMTg3MDkyNA&filename=&opi=96797242",
+    "localHtml": "/Users/setrox/projects/relayrune-lite-67245158/stitch/3acf9b2f7bd144efa391c23643411e6e.html",
+    "surfaceIds": [
+      "SURF_GAMEPLAY"
+    ]
+  },
+  {
+    "screenId": "d65f11c465924524ad057b2d663344f4",
+    "title": "Game Settings - RelayRune Lite",
+    "htmlFile": "d65f11c465924524ad057b2d663344f4.html",
+    "deviceType": "DESKTOP",
+    "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzliM2FhM2JiMzNkYjQ2MTU4NGI0NmE3Nzk4YWVlNzM5EgsSBxCN19Wi9xcYAZIBJAoKcHJvamVjdF9pZBIWQhQxMTE5MDEzMjgxMjQwMTg3MDkyNA&filename=&opi=96797242",
+    "localHtml": "/Users/setrox/projects/relayrune-lite-67245158/stitch/d65f11c465924524ad057b2d663344f4.html",
+    "surfaceIds": [
+      "SURF_GAME_SETTINGS"
+    ]
+  }
+]

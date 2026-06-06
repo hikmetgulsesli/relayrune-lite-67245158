@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RelayRune Lite - Gameplay</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-fixed": "#002022",
+                      "on-error-container": "#ffdad6",
+                      "on-tertiary": "#412d00",
+                      "surface-variant": "#32353c",
+                      "surface": "#10131a",
+                      "on-secondary": "#5e0053",
+                      "surface-container-highest": "#32353c",
+                      "on-secondary-container": "#520049",
+                      "secondary-container": "#ff24e4",
+                      "primary-container": "#00f2ff",
+                      "secondary-fixed-dim": "#fface8",
+                      "surface-bright": "#363940",
+                      "on-background": "#e1e2eb",
+                      "error-container": "#93000a",
+                      "tertiary-container": "#ffd58c",
+                      "surface-container": "#1d2026",
+                      "on-tertiary-fixed-variant": "#5e4200",
+                      "tertiary-fixed": "#ffdea8",
+                      "on-primary-container": "#006a71",
+                      "tertiary": "#fff6ed",
+                      "background": "#10131a",
+                      "surface-tint": "#00dbe7",
+                      "inverse-primary": "#00696f",
+                      "secondary": "#fface8",
+                      "on-surface": "#e1e2eb",
+                      "on-tertiary-fixed": "#271900",
+                      "surface-container-lowest": "#0b0e14",
+                      "on-primary": "#00363a",
+                      "on-tertiary-container": "#7e5900",
+                      "on-error": "#690005",
+                      "outline": "#849495",
+                      "inverse-on-surface": "#2e3037",
+                      "surface-container-high": "#272a31",
+                      "inverse-surface": "#e1e2eb",
+                      "on-primary-fixed-variant": "#004f54",
+                      "secondary-fixed": "#ffd7f0",
+                      "on-surface-variant": "#b9cacb",
+                      "primary": "#e1fdff",
+                      "on-secondary-fixed-variant": "#840076",
+                      "outline-variant": "#3a494b",
+                      "primary-fixed-dim": "#00dbe7",
+                      "surface-container-low": "#191c22",
+                      "error": "#ffb4ab",
+                      "primary-fixed": "#74f5ff",
+                      "tertiary-fixed-dim": "#ffba20",
+                      "on-secondary-fixed": "#3a0033",
+                      "surface-dim": "#10131a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "panel-gap": "8px",
+                      "gutter": "12px",
+                      "unit": "4px",
+                      "margin-desktop": "32px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "label-mono": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-md": [
+                              "Space Grotesk"
+                      ],
+                      "body-base": [
+                              "Hanken Grotesk"
+                      ],
+                      "display-lg": [
+                              "Space Grotesk"
+                      ],
+                      "display-lg-mobile": [
+                              "Space Grotesk"
+                      ]
+              },
+              "fontSize": {
+                      "label-mono": [
+                              "12px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-base": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            font-feature-settings: 'liga';
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Scanline animation for progress bar */
+        @keyframes scanline {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(200%); }
+        }
+        .scanline-effect::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: scanline 2s infinite linear;
+        }
+
+        /* Pulse animation for nodes */
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 10px rgba(0, 242, 255, 0.5); }
+            50% { box-shadow: 0 0 25px rgba(0, 242, 255, 0.8), 0 0 10px rgba(0, 242, 255, 0.5) inset; }
+            100% { box-shadow: 0 0 10px rgba(0, 242, 255, 0.5); }
+        }
+        .node-active {
+            animation: pulse-glow 1.5s infinite;
+        }
+
+        /* Hexagon grid background */
+        .hex-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='103.923' viewBox='0 0 60 103.923' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l30 17.32v34.64L30 69.28 0 51.96V17.32L30 0zm0 34.64l15 8.66v17.32l-15 8.66-15-8.66v-17.32l15-8.66z' fill='%233a494b' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            background-size: 60px 103.923px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface h-screen w-screen overflow-hidden flex flex-col font-body-base antialiased">
+<!-- Playfield Background -->
+<div class="absolute inset-0 z-0 hex-bg pointer-events-none"></div>
+<!-- Gameplay Map Area -->
+<main class="flex-1 relative z-10 w-full h-full flex items-center justify-center">
+<!-- Visual representation of the gameplay map -->
+<div class="relative w-full h-full max-w-4xl max-h-[800px] flex items-center justify-center p-margin-mobile md:p-margin-desktop">
+<!-- Nodes (Abstract Representation) -->
+<div class="absolute top-[30%] left-[20%] w-12 h-12 bg-surface border border-outline-variant/50 rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(255,36,228,0.2)]">
+<span class="w-3 h-3 bg-secondary-container rounded-full"></span>
+</div>
+<div class="absolute top-[45%] left-[35%] w-16 h-16 bg-surface border border-primary-container rounded-full flex items-center justify-center node-active z-20">
+<span class="w-6 h-6 bg-primary-container rounded-full shadow-[0_0_15px_rgba(0,242,255,1)]"></span>
+</div>
+<!-- Signal Line -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none z-10" style="filter: drop-shadow(0 0 8px rgba(0,242,255,0.6));">
+<path class="animate-[dash_20s_linear_infinite]" d="M 20% 30% L 35% 45% L 55% 40% L 70% 60%" fill="none" stroke="#00f2ff" stroke-dasharray="8 4" stroke-width="4"></path>
+</svg>
+<div class="absolute top-[40%] left-[55%] w-12 h-12 bg-surface border border-outline-variant/50 rounded-full flex items-center justify-center">
+<span class="w-3 h-3 bg-surface-tint rounded-full opacity-50"></span>
+</div>
+<div class="absolute top-[60%] left-[70%] w-14 h-14 bg-surface border border-outline-variant/50 rounded-full flex items-center justify-center">
+<span class="w-4 h-4 bg-tertiary-fixed-dim rounded-full shadow-[0_0_10px_rgba(255,186,32,0.5)]"></span>
+</div>
+<!-- Player / Current Position Indicator -->
+<div class="absolute top-[45%] left-[35%] -translate-x-1/2 -translate-y-1/2 w-24 h-24 border border-primary-container/30 rounded-full animate-ping pointer-events-none"></div>
+</div>
+</main>
+<!-- TopAppBar HUD Component -->
+<header class="fixed top-0 w-full bg-surface/50 backdrop-blur-xl border-b border-outline-variant/20 shadow-[0_0_15px_rgba(0,219,231,0.1)] flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 z-50">
+<!-- Status / Level -->
+<div class="flex items-center gap-gutter">
+<div class="flex flex-col">
+<span class="font-label-mono text-label-mono text-on-surface-variant uppercase tracking-widest">Level</span>
+<span class="font-headline-md text-headline-md text-primary-fixed tracking-tight">04</span>
+</div>
+<div class="h-8 w-px bg-outline-variant/50 mx-2"></div>
+<div class="flex flex-col">
+<span class="font-label-mono text-label-mono text-on-surface-variant uppercase tracking-widest">Score</span>
+<span class="font-label-mono text-label-mono text-on-surface">12,450</span>
+</div>
+</div>
+<!-- Center Brand -->
+<div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 hidden md:block">
+<h1 class="font-headline-md text-headline-md text-primary-fixed tracking-tight opacity-50">RelayRune Lite</h1>
+</div>
+<!-- Resources / Charge -->
+<div class="flex items-center gap-gutter">
+<div class="flex flex-col items-end gap-1 w-32">
+<div class="flex justify-between w-full">
+<span class="font-label-mono text-label-mono text-on-surface-variant uppercase">Charge</span>
+<span class="font-label-mono text-label-mono text-primary-container">85%</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full h-2 bg-white/10 rounded-full overflow-hidden relative border border-white/10">
+<div class="h-full bg-gradient-to-r from-primary-container to-secondary-container w-[85%] relative scanline-effect shadow-[0_0_10px_rgba(0,242,255,0.5)]"></div>
+</div>
+</div>
+<div class="flex items-center gap-panel-gap ml-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container border border-outline-variant/30 text-on-surface hover:text-primary transition-colors hover:border-primary-container/50">
+<span class="material-symbols-outlined" data-icon="timer" style="font-variation-settings: 'FILL' 0;">timer</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container border border-outline-variant/30 text-on-surface hover:text-primary transition-colors hover:border-primary-container/50">
+<span class="material-symbols-outlined" data-icon="bolt" style="font-variation-settings: 'FILL' 1; color: #ffba20;">bolt</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container border border-outline-variant/30 text-on-surface hover:text-primary transition-colors hover:border-primary-container/50">
+<span class="material-symbols-outlined" data-icon="stars" style="font-variation-settings: 'FILL' 0;">stars</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Pause Overlay (Glassmorphism) -->
+<div class="fixed inset-0 z-[60] flex flex-col items-center justify-center bg-background/80 backdrop-blur-md" id="pause-overlay">
+<div class="bg-surface-container/80 border border-white/10 shadow-[0_0_30px_rgba(0,242,255,0.15)] rounded-xl p-8 max-w-md w-full flex flex-col items-center gap-6 relative overflow-hidden">
+<!-- Decorative inner glow -->
+<div class="absolute inset-0 border border-primary-container/10 rounded-xl pointer-events-none"></div>
+<h2 class="font-display-lg-mobile md:font-display-lg text-on-surface text-center uppercase tracking-widest">Paused</h2>
+<div class="flex flex-col gap-4 w-full mt-4">
+<button class="w-full py-4 bg-primary-container text-on-primary-fixed font-headline-md text-[18px] uppercase tracking-wider rounded-lg shadow-[0_0_20px_rgba(0,242,255,0.4)] hover:shadow-[0_0_30px_rgba(0,242,255,0.8)] hover:scale-[1.02] transition-all active:scale-95" onclick="document.getElementById('pause-overlay').style.display='none'">
+                    RESUME
+                </button>
+<button class="w-full py-3 bg-transparent border border-primary-container text-primary-container font-label-mono text-label-mono uppercase tracking-widest rounded-lg hover:bg-primary-container/10 transition-colors">
+                    ACT_START_GAME
+                </button>
+</div>
+<div class="mt-4 flex gap-4 font-label-mono text-label-mono text-on-surface-variant">
+<div class="flex items-center gap-1">
+<kbd class="bg-surface border border-outline-variant px-2 py-1 rounded">P</kbd> Pause
+                </div>
+<div class="flex items-center gap-1">
+<kbd class="bg-surface border border-outline-variant px-2 py-1 rounded">R</kbd> Restart
+                </div>
+</div>
+</div>
+</div>
+<!-- BottomNavBar (Mobile Only Contextual Actions) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface-container/80 backdrop-blur-md rounded-t-full border-t border-outline-variant/30 shadow-[0_-4px_20px_rgba(0,0,0,0.5)]">
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-6 py-2 shadow-[0_0_20px_rgba(0,242,255,0.4)] active:scale-90 duration-100 hover:bg-surface-variant/50 hover:text-primary transition-all">
+<span class="material-symbols-outlined mb-1" data-icon="pause_circle" style="font-variation-settings: 'FILL' 1;">pause_circle</span>
+<span class="font-label-mono text-[10px] tracking-wider uppercase">Pause</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-variant/50 hover:text-primary transition-all active:scale-90 duration-100 rounded-full">
+<span class="material-symbols-outlined mb-1" data-icon="refresh">refresh</span>
+<span class="font-label-mono text-[10px] tracking-wider uppercase">Restart</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-variant/50 hover:text-primary transition-all active:scale-90 duration-100 rounded-full">
+<span class="material-symbols-outlined mb-1" data-icon="settings">settings</span>
+<span class="font-label-mono text-[10px] tracking-wider uppercase">Settings</span>
+</button>
+</nav>
+<script>
+        // Simple keyboard shortcuts for demo purposes
+        document.addEventListener('keydown', function(event) {
+            if (event.key.toLowerCase() === 'p') {
+                const overlay = document.getElementById('pause-overlay');
+                if (overlay.style.display === 'none') {
+                    overlay.style.display = 'flex';
+                } else {
+                    overlay.style.display = 'none';
+                }
+            }
+        });
+    </script>
+</body></html>

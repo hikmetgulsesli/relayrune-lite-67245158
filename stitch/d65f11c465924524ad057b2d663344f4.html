@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RelayRune Lite - Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#002022",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary": "#412d00",
+                        "surface-variant": "#32353c",
+                        "surface": "#10131a",
+                        "on-secondary": "#5e0053",
+                        "surface-container-highest": "#32353c",
+                        "on-secondary-container": "#520049",
+                        "secondary-container": "#ff24e4",
+                        "primary-container": "#00f2ff",
+                        "secondary-fixed-dim": "#fface8",
+                        "surface-bright": "#363940",
+                        "on-background": "#e1e2eb",
+                        "error-container": "#93000a",
+                        "tertiary-container": "#ffd58c",
+                        "surface-container": "#1d2026",
+                        "on-tertiary-fixed-variant": "#5e4200",
+                        "tertiary-fixed": "#ffdea8",
+                        "on-primary-container": "#006a71",
+                        "tertiary": "#fff6ed",
+                        "background": "#10131a",
+                        "surface-tint": "#00dbe7",
+                        "inverse-primary": "#00696f",
+                        "secondary": "#fface8",
+                        "on-surface": "#e1e2eb",
+                        "on-tertiary-fixed": "#271900",
+                        "surface-container-lowest": "#0b0e14",
+                        "on-primary": "#00363a",
+                        "on-tertiary-container": "#7e5900",
+                        "on-error": "#690005",
+                        "outline": "#849495",
+                        "inverse-on-surface": "#2e3037",
+                        "surface-container-high": "#272a31",
+                        "inverse-surface": "#e1e2eb",
+                        "on-primary-fixed-variant": "#004f54",
+                        "secondary-fixed": "#ffd7f0",
+                        "on-surface-variant": "#b9cacb",
+                        "primary": "#e1fdff",
+                        "on-secondary-fixed-variant": "#840076",
+                        "outline-variant": "#3a494b",
+                        "primary-fixed-dim": "#00dbe7",
+                        "surface-container-low": "#191c22",
+                        "error": "#ffb4ab",
+                        "primary-fixed": "#74f5ff",
+                        "tertiary-fixed-dim": "#ffba20",
+                        "on-secondary-fixed": "#3a0033",
+                        "surface-dim": "#10131a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "panel-gap": "8px",
+                        "gutter": "12px",
+                        "unit": "4px",
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "label-mono": [
+                            "JetBrains Mono"
+                        ],
+                        "headline-md": [
+                            "Space Grotesk"
+                        ],
+                        "body-base": [
+                            "Hanken Grotesk"
+                        ],
+                        "display-lg": [
+                            "Space Grotesk"
+                        ],
+                        "display-lg-mobile": [
+                            "Space Grotesk"
+                        ]
+                    },
+                    "fontSize": {
+                        "label-mono": [
+                            "12px",
+                            {
+                                "lineHeight": "1",
+                                "letterSpacing": "0.05em",
+                                "fontWeight": "500"
+                            }
+                        ],
+                        "headline-md": [
+                            "24px",
+                            {
+                                "lineHeight": "1.2",
+                                "fontWeight": "600"
+                            }
+                        ],
+                        "body-base": [
+                            "16px",
+                            {
+                                "lineHeight": "1.5",
+                                "fontWeight": "400"
+                            }
+                        ],
+                        "display-lg": [
+                            "48px",
+                            {
+                                "lineHeight": "1.1",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                            }
+                        ],
+                        "display-lg-mobile": [
+                            "32px",
+                            {
+                                "lineHeight": "1.1",
+                                "fontWeight": "700"
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    </script>
+<style>body {
+    background-color: #10131a;
+    /* bg-background fallback */
+    /* Simulated Gameplay Background */
+    background-image: radial-gradient(circle at 50% 50%, rgba(0, 242, 255, 0.05) 0%, transparent 60%), linear-gradient(rgba(16, 19, 26, 0.9), rgba(16, 19, 26, 0.9)), url(https://lh3.googleusercontent.com/aida-public/AB6AXuAhm7OO1Y4BgOEVC6dx0W93L_xakOiG5rch01XzdnUVzj5bxCdLaFfQ6DdNsp1ata9XHh9SDK9Rch2DvflFD5fYOXrhKzENG1Ww8D_1oUtALrwh-T6Dss22E2vexcYWi115nzhLbyCeXZWeIE-3uVhD0JWxNwinBgleV4nwvAS-WXdaB6foFKfRtVLpu3y7nCNIW5Gb_n9jCqKtITNdQ1htQZqKKhdTRBponMqSPgWNplisjn0ohTBTRY-LwRgOj6x9dB-3ujUzytPb);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center
+    }
+/* Glassmorphism Panel */
+.glass-panel {
+    background-color: rgba(16, 19, 26, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 0 1px rgba(0, 242, 255, 0.2) inset, 0 0 20px rgba(0, 242, 255, 0.05)
+    }
+/* Primary Glow Button */
+.btn-glow {
+    background-color: theme("colors.primary-container");
+    color: theme("colors.on-primary-fixed");
+    transition: all 0.2s ease-in-out;
+    position: relative
+    }
+.btn-glow:hover, .btn-glow:active {
+    box-shadow: 0 0 20px rgba(0, 242, 255, 0.6);
+    transform: scale(0.98)
+    }
+/* Secondary Ghost Button */
+.btn-ghost {
+    background-color: transparent;
+    border: 1px solid theme("colors.primary-container");
+    color: theme("colors.primary-container");
+    transition: all 0.2s ease-in-out
+    }
+.btn-ghost:hover {
+    background-color: rgba(0, 242, 255, 0.1);
+    box-shadow: 0 0 10px rgba(0, 242, 255, 0.2) inset
+    }
+/* Custom Range Slider */
+input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    background: transparent
+    }
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+    background: theme("colors.primary-container");
+    cursor: pointer;
+    margin-top: -6px;
+    box-shadow: 0 0 10px rgba(0, 242, 255, 0.8)
+    }
+input[type=range]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 4px;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    border: 1px solid rgba(0, 242, 255, 0.2)
+    }
+/* Custom Toggle Switch */
+.toggle-checkbox:checked {
+    right: 0;
+    border-color: theme("colors.primary-container")
+    }
+.toggle-checkbox:checked + .toggle-label {
+    background-color: theme("colors.primary-container");
+    box-shadow: 0 0 10px rgba(0, 242, 255, 0.5)
+    }
+/* Keyboard Key Style */
+.kbd-key {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    padding: 2px 6px;
+    color: theme("colors.on-surface");
+    display: inline-block;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.5)
+    }</style>
+</head>
+<body class="text-on-surface font-body-base overflow-hidden">
+<!-- Modal Container -->
+<main class="w-full max-w-lg px-margin-mobile md:px-0 relative z-10">
+<!-- Glassmorphism Modal -->
+<div class="glass-panel rounded-xl flex flex-col overflow-hidden animate-[pulse_4s_ease-in-out_infinite]">
+<!-- Header -->
+<header class="p-6 border-b border-outline-variant/30 flex justify-between items-center bg-surface-container-lowest/40">
+<h1 class="font-headline-md text-headline-md text-primary-fixed tracking-tight flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">settings</span>
+                    SYSTEM PREFERENCES
+                </h1>
+</header>
+<!-- Content Area -->
+<div class="p-6 space-y-6 overflow-y-auto max-h-[614px]">
+<!-- Timing & Difficulty Section -->
+<section class="space-y-4">
+<h2 class="font-label-mono text-label-mono text-on-surface-variant uppercase tracking-widest border-b border-outline-variant/20 pb-1">Dynamics</h2>
+<!-- Speed Slider -->
+<div class="bg-surface-container/50 p-4 rounded-lg border border-outline-variant/20">
+<div class="flex justify-between items-center mb-2">
+<label class="font-label-mono text-label-mono text-on-surface" for="speed-slider">Base Speed</label>
+<span class="font-label-mono text-label-mono text-primary-container" id="speed-value">1.0x</span>
+</div>
+<input class="w-full" id="speed-slider" max="2.0" min="0.5" step="0.1" type="range" value="1.0"/>
+</div>
+<!-- Complexity Slider -->
+<div class="bg-surface-container/50 p-4 rounded-lg border border-outline-variant/20">
+<div class="flex justify-between items-center mb-2">
+<label class="font-label-mono text-label-mono text-on-surface" for="complexity-slider">Rune Complexity</label>
+<span class="font-label-mono text-label-mono text-primary-container" id="complexity-value">Standard</span>
+</div>
+<input class="w-full" id="complexity-slider" max="3" min="1" step="1" type="range" value="2"/>
+</div>
+</section>
+<!-- Visuals Section -->
+<section class="space-y-4">
+<h2 class="font-label-mono text-label-mono text-on-surface-variant uppercase tracking-widest border-b border-outline-variant/20 pb-1">Visuals</h2>
+<!-- Screen Shake Toggle -->
+<div class="bg-surface-container/50 p-4 rounded-lg border border-outline-variant/20 flex justify-between items-center">
+<div class="flex flex-col">
+<span class="font-label-mono text-label-mono text-on-surface">Screen Shake</span>
+<span class="text-xs text-on-surface-variant mt-1">Impact distortion effects</span>
+</div>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 transition-all duration-300 right-0 border-primary-container" id="shake-toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-primary-container cursor-pointer transition-all duration-300" for="shake-toggle"></label>
+</div>
+</div>
+</section>
+<!-- Input Help Section -->
+<section class="space-y-4">
+<h2 class="font-label-mono text-label-mono text-on-surface-variant uppercase tracking-widest border-b border-outline-variant/20 pb-1">Input Matrix</h2>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container/50 p-3 rounded-lg border border-outline-variant/20 flex items-center justify-between">
+<span class="font-label-mono text-label-mono text-on-surface">Pulse</span>
+<span class="kbd-key font-label-mono text-label-mono">SPACE</span>
+</div>
+<div class="bg-surface-container/50 p-3 rounded-lg border border-outline-variant/20 flex items-center justify-between">
+<span class="font-label-mono text-label-mono text-on-surface">Rotate Left</span>
+<div class="flex gap-1">
+<span class="kbd-key font-label-mono text-label-mono">A</span>
+<span class="text-on-surface-variant">/</span>
+<span class="kbd-key font-label-mono text-label-mono">←</span>
+</div>
+</div>
+<div class="bg-surface-container/50 p-3 rounded-lg border border-outline-variant/20 flex items-center justify-between">
+<span class="font-label-mono text-label-mono text-on-surface">Rotate Right</span>
+<div class="flex gap-1">
+<span class="kbd-key font-label-mono text-label-mono">D</span>
+<span class="text-on-surface-variant">/</span>
+<span class="kbd-key font-label-mono text-label-mono">→</span>
+</div>
+</div>
+<div class="bg-surface-container/50 p-3 rounded-lg border border-outline-variant/20 flex items-center justify-between">
+<span class="font-label-mono text-label-mono text-on-surface">Pause</span>
+<span class="kbd-key font-label-mono text-label-mono">ESC</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer Actions -->
+<footer class="p-6 border-t border-outline-variant/30 bg-surface-container-lowest/60 flex flex-col sm:flex-row gap-4 items-center justify-between">
+<button class="text-error font-label-mono text-label-mono hover:text-error-container transition-colors order-3 sm:order-1 flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">device_reset</span>
+                    Reset Defaults
+                </button>
+<div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto order-1 sm:order-2">
+<button class="btn-ghost rounded-lg px-6 py-3 font-label-mono text-label-mono uppercase tracking-wide w-full sm:w-auto text-center" type="button">
+                        Back to Game
+                    </button>
+<button class="btn-glow rounded-lg px-6 py-3 font-label-mono text-label-mono uppercase tracking-wide font-bold w-full sm:w-auto text-center shadow-[0_0_15px_rgba(0,242,255,0.4)]" type="button">
+                        Save &amp; Return
+                    </button>
+</div>
+</footer>
+</div>
+</main>
+<script>
+        // Simple interactions for sliders
+        document.getElementById('speed-slider').addEventListener('input', function(e) {
+            document.getElementById('speed-value').textContent = e.target.value + 'x';
+        });
+
+        document.getElementById('complexity-slider').addEventListener('input', function(e) {
+            const vals = ['Low', 'Standard', 'High'];
+            document.getElementById('complexity-value').textContent = vals[e.target.value - 1];
+        });
+
+        // Toggle visual switch logic
+        const toggle = document.getElementById('shake-toggle');
+        toggle.addEventListener('change', function() {
+            if(this.checked) {
+                this.classList.add('right-0', 'border-primary-container');
+                this.classList.remove('right-5', 'border-outline');
+                this.nextElementSibling.classList.add('bg-primary-container');
+                this.nextElementSibling.classList.remove('bg-surface-variant');
+            } else {
+                this.classList.remove('right-0', 'border-primary-container');
+                this.classList.add('right-5', 'border-outline');
+                this.nextElementSibling.classList.remove('bg-primary-container');
+                this.nextElementSibling.classList.add('bg-surface-variant');
+            }
+        });
+        
+        // Initialize toggle visual state
+        if(!toggle.checked) {
+            toggle.classList.remove('right-0', 'border-primary-container');
+            toggle.classList.add('right-5', 'border-outline');
+            toggle.nextElementSibling.classList.remove('bg-primary-container');
+            toggle.nextElementSibling.classList.add('bg-surface-variant');
+        }
+    </script>
+</body></html>
